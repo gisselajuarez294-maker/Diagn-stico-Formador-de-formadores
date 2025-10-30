@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diagnóstico HVBSE - UNICEF</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .header {
+      background-color: #1a5fb4;
+      color: white;
+      padding: 15px;
+      border-radius: 8px 8px 0 0;
+      margin: -30px -30px 30px -30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header img {
+      height: 50px;
+    }
+    .header .logo-left { margin-left: 20px; }
+    .header .logo-right { margin-right: 20px; }
+    .header h1 {
+      margin: 0;
+      font-size: 1.3em;
+      text-align: center;
+      flex: 1;
+    }
+    .title {
+      text-align: center;
+      font-weight: bold;
+      margin: 25px 0;
+      font-size: 1.1em;
+    }
+    .instructions {
+      background-color: #f0f8ff;
+      padding: 15px;
+      border-left: 5px solid #1a5fb4;
+      margin: 20px 0;
+      font-size: 0.95em;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .icons {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .icons img {
+      height: 50px;
+      margin: 0 8px;
+    }
+    .question {
+      text-align: center;
+      font-weight: bold;
+      margin: 25px 0 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 0.9em;
+    }
+    th, td {
+      border: 1.5px solid #333;
+      padding: 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #1a5fb4;
+      color: white;
+      font-weight: 600;
+    }
+    .dimension th {
+      background-color: #0d47a1;
+      font-size: 1.1em;
+    }
+    .skill {
+      background-color: #e6f0ff;
+      font-weight: bold;
+      text-align: left;
+    }
+    .afirmacion {
+      text-align: left;
+      padding-left: 15px;
+      font-weight: normal;
+    }
+    .radio-cell {
+      padding: 6px;
+    }
+    .radio-cell input {
+      transform: scale(1.3);
+    }
+    .puntaje-cell {
+      background-color: #f9f9f9;
+      font-style: italic;
+    }
+    .btn-calcular {
+      display: block;
+      margin: 50px auto;
+      padding: 15px 40px;
+      background-color: #1a5fb4;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.2em;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .btn-calcular:hover {
+      background-color: #0d47a1;
+    }
+    .resultados {
+      margin-top: 50px;
+      padding: 30px;
+      background-color: #f0f8ff;
+      border: 2px solid #1a5fb4;
+      border-radius: 8px;
+      display: none;
+    }
+    .prioridad {
+      background-color: #fff3cd;
+      padding: 20px;
+      border-left: 6px solid #ffc107;
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 1.1em;
+      text-align: center;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      color: #666;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ENCABEZADO OFICIAL -->
+  <div class="header">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Secretar%C3%ADa_de_Educaci%C3%B3n_P%C3%BAblica_%28Mexico%29_logo.svg" alt="SEP" class="logo-left">
+    <h1>Educación</h1>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/UNICEF_Logo.svg" alt="UNICEF" class="logo-right">
+  </div>
+
+  <div class="title">
+    Diagnóstico para la priorización de HVBSE | Modelo de formación y transferencia de capacidades en materia de habilidades para la vida y el bienestar socioemocional en el Estado de México | UNICEF - EpC 2025
+  </div>
+
+  <div class="form-group">
+    <label>Nombre del profesor/a:</label>
+    <input type="text" id="nombreProfesor" placeholder="Escriba su nombre completo" required />
+  </div>
+  <div class="form-group">
+    <label>Disciplina que atiende:</label>
+    <input type="text" id="disciplina" placeholder="Ej. Matemáticas, Español, etc." required />
+  </div>
+
+  <div class="instructions">
+    <p>La respuesta de este cuestionario le permitirá obtener una priorización de las habilidades para la vida y el bienestar socioemocional que le ayudará a seleccionar el manual a implementar en su escuela o grupo de estudiantes. Primero responda honestamente las preguntas y,luego de haberlo hecho, consulte al final del documento, el modo en que se calculan e interpretan los puntajes para la priorización.</p>
+    <p>A continuación encontrará 4 dimensiones y 12 habilidades para la vida y el bienestar social de acuerdo con el modelo propuesto por UNICEF.</p>
+    <p>Para cada una de las 12 habilidades, encontrará 5 afirmaciones, frente a las cuales debe responder siempre la misma pregunta: <strong>¿Con qué frecuencia esta afirmación es válida para describir actitudes y prácticas de mi grupo de estudiantes?</strong></p>
+    <p>En caso de no desempeñarse frente a grupo, por favor considere actitudes y prácticas que caracterizan a los estudiantes de su escuela.</p>
+  </div>
+
+  <form id="diagnosticoForm">
+
+    <!-- ÍCONOS DE NIÑOS -->
+    <div class="icons">
+      <img src="https://via.placeholder.com/50x50/F5DEB3/000000/?text=Child" alt="">
+      <img src="https://via.placeholder.com/50x50/87CEEB/000000/?text=Child" alt="">
+      <img src="https://via.placeholder.com/50x50/98FB98/000000/?text=Child" alt="">
+      <img src="https://via.placeholder.com/50x50/FFA07A/000000/?text=Child" alt="">
+      <img src="https://via.placeholder.com/50x50/DDA0DD/000000/?text=Child" alt="">
+      <img src="https://via.placeholder.com/50x50/87CEEB/000000/?text=Child" alt="">
+      <img src="https://via.placeholder.com/50x50/90EE90/000000/?text=Child" alt="">
+    </div>
+
+    <div class="question">
+      ¿Con qué frecuencia diría que estas afirmaciones resultan acertadas para describir actitudes o prácticas de su grupo de estudiantes?
+    </div>
+
+    <!-- DIMENSIÓN COGNITIVA -->
+    <table>
+      <tr class="dimension"><th colspan="7">Dimensión Cognitiva</th></tr>
+      <tr>
+        <th>Habilidad</th>
+        <th>Afirmaciones</th>
+        <th>Casi siempre</th>
+        <th>Muchas veces</th>
+        <th>Pocas veces</th>
+        <th>Casi nunca</th>
+        <th>Puntaje (calcular al final)</th>
+      </tr>
+
+      <!-- Creatividad -->
+      <tr>
+        <td rowspan="5" class="skill">Creatividad</td>
+        <td class="afirmacion">Disfrutan encontrar nuevas maneras de hacer las cosas.</td>
+        <td class="radio-cell"><input type="radio" name="creatividad1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="creatividad1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="creatividad1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="creatividad1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+      <tr><td class="afirmacion">Se esfuerzan en descubrir cómo funcionan las cosas.</td><td class="radio-cell"><input type="radio" name="creatividad2" value="4"></td><td class="radio-cell"><input type="radio" name="creatividad2" value="3"></td><td class="radio-cell"><input type="radio" name="creatividad2" value="2"></td><td class="radio-cell"><input type="radio" name="creatividad2" value="1"></td></tr>
+      <tr><td class="afirmacion">Cuestionan los procesos ya establecidos para ver si se pueden mejorar.</td><td class="radio-cell"><input type="radio" name="creatividad3" value="4"></td><td class="radio-cell"><input type="radio" name="creatividad3" value="3"></td><td class="radio-cell"><input type="radio" name="creatividad3" value="2"></td><td class="radio-cell"><input type="radio" name="creatividad3" value="1"></td></tr>
+      <tr><td class="afirmacion">Proponen ideas originales cuando trabajan en equipo.</td><td class="radio-cell"><input type="radio" name="creatividad4" value="4"></td><td class="radio-cell"><input type="radio" name="creatividad4" value="3"></td><td class="radio-cell"><input type="radio" name="creatividad4" value="2"></td><td class="radio-cell"><input type="radio" name="creatividad4" value="1"></td></tr>
+      <tr><td class="afirmacion">Disfrutan crear cosas nuevas, aunque no salgan perfectas.</td><td class="radio-cell"><input type="radio" name="creatividad5" value="4"></td><td class="radio-cell"><input type="radio" name="creatividad5" value="3"></td><td class="radio-cell"><input type="radio" name="creatividad5" value="2"></td><td class="radio-cell"><input type="radio" name="creatividad5" value="1"></td></tr>
+
+      <!-- Pensamiento crítico -->
+      <tr>
+        <td rowspan="5" class="skill">Pensamiento crítico</td>
+        <td class="afirmacion">Se hacen preguntas sobre lo que escuchan o leen.</td>
+        <td class="radio-cell"><input type="radio" name="critico1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="critico1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="critico1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="critico1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+      <tr><td class="afirmacion">Verifican si la información que reciben es verdadera.</td><td class="radio-cell"><input type="radio" name="critico2" value="4"></td><td class="radio-cell"><input type="radio" name="critico2" value="3"></td><td class="radio-cell"><input type="radio" name="critico2" value="2"></td><td class="radio-cell"><input type="radio" name="critico2" value="1"></td></tr>
+      <tr><td class="afirmacion">Dan razones cuando están en desacuerdo con alguien.</td><td class="radio-cell"><input type="radio" name="critico3" value="4"></td><td class="radio-cell"><input type="radio" name="critico3" value="3"></td><td class="radio-cell"><input type="radio" name="critico3" value="2"></td><td class="radio-cell"><input type="radio" name="critico3" value="1"></td></tr>
+      <tr><td class="afirmacion">Comparan diferentes puntos de vista antes de dar una opinión.</td><td class="radio-cell"><input type="radio" name="critico4" value="4"></td><td class="radio-cell"><input type="radio" name="critico4" value="3"></td><td class="radio-cell"><input type="radio" name="critico4" value="2"></td><td class="radio-cell"><input type="radio" name="critico4" value="1"></td></tr>
+      <tr><td class="afirmacion">Piensan en las consecuencias de los hechos.</td><td class="radio-cell"><input type="radio" name="critico5" value="4"></td><td class="radio-cell"><input type="radio" name="critico5" value="3"></td><td class="radio-cell"><input type="radio" name="critico5" value="2"></td><td class="radio-cell"><input type="radio" name="critico5" value="1"></td></tr>
+
+      <!-- Resolución de problemas -->
+      <tr>
+        <td rowspan="5" class="skill">Resolución de problemas</td>
+        <td class="afirmacion">Cuando tienen un problema, buscan varias formas de solucionarlo.</td>
+        <td class="radio-cell"><input type="radio" name="resolucion1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="resolucion1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="resolucion1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="resolucion1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+      <tr><td class="afirmacion">Analizan lo que pasó antes de dar una opinión.</td><td class="radio-cell"><input type="radio" name="resolucion2" value="4"></td><td class="radio-cell"><input type="radio" name="resolucion2" value="3"></td><td class="radio-cell"><input type="radio" name="resolucion2" value="2"></td><td class="radio-cell"><input type="radio" name="resolucion2" value="1"></td></tr>
+      <tr><td class="afirmacion">Identifican claramente un problema antes de intentar resolverlo.</td><td class="radio-cell"><input type="radio" name="resolucion3" value="4"></td><td class="radio-cell"><input type="radio" name="resolucion3" value="3"></td><td class="radio-cell"><input type="radio" name="resolucion3" value="2"></td><td class="radio-cell"><input type="radio" name="resolucion3" value="1"></td></tr>
+      <tr><td class="afirmacion">Buscan ejemplos de situaciones pasadas para enfrentar nuevos desafíos.</td><td class="radio-cell"><input type="radio" name="resolucion4" value="4"></td><td class="radio-cell"><input type="radio" name="resolucion4" value="3"></td><td class="radio-cell"><input type="radio" name="resolucion4" value="2"></td><td class="radio-cell"><input type="radio" name="resolucion4" value="1"></td></tr>
+      <tr><td class="afirmacion">Monitorean resultados de cambios o soluciones que implementan.</td><td class="radio-cell"><input type="radio" name="resolucion5" value="4"></td><td class="radio-cell"><input type="radio" name="resolucion5" value="3"></td><td class="radio-cell"><input type="radio" name="resolucion5" value="2"></td><td class="radio-cell"><input type="radio" name="resolucion5" value="1"></td></tr>
+    </table>
+
+    <!-- DIMENSIÓN INSTRUMENTAL -->
+    <table>
+      <tr class="dimension"><th colspan="7">Dimensión Instrumental</th></tr>
+      <tr>
+        <th>Habilidad</th>
+        <th>Afirmaciones</th>
+        <th>Casi siempre</th>
+        <th>Muchas veces</th>
+        <th>Pocas veces</th>
+        <th>Casi nunca</th>
+        <th>Puntaje (calcular al final)</th>
+      </tr>
+
+      <!-- Cooperación -->
+      <tr>
+        <td rowspan="5" class="skill">Cooperación</td>
+        <td class="afirmacion">Trabajan bien con otras personas para lograr una meta común.</td>
+        <td class="radio-cell"><input type="radio" name="cooperacion1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="cooperacion1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="cooperacion1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="cooperacion1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+      <tr><td class="afirmacion">Cumplen con su parte cuando trabajan en equipo.</td><td class="radio-cell"><input type="radio" name="cooperacion2" value="4"></td><td class="radio-cell"><input type="radio" name="cooperacion2" value="3"></td><td class="radio-cell"><input type="radio" name="cooperacion2" value="2"></td><td class="radio-cell"><input type="radio" name="cooperacion2" value="1"></td></tr>
+      <tr><td class="afirmacion">Apoyan a sus compañeros(as) cuando lo necesitan.</td><td class="radio-cell"><input type="radio" name="cooperacion3" value="4"></td><td class="radio-cell"><input type="radio" name="cooperacion3" value="3"></td><td class="radio-cell"><input type="radio" name="cooperacion3" value="2"></td><td class="radio-cell"><input type="radio" name="cooperacion3" value="1"></td></tr>
+      <tr><td class="afirmacion">Ayudan a resolver conflictos sin pelearse.</td><td class="radio-cell"><input type="radio" name="cooperacion4" value="4"></td><td class="radio-cell"><input type="radio" name="cooperacion4" value="3"></td><td class="radio-cell"><input type="radio" name="cooperacion4" value="2"></td><td class="radio-cell"><input type="radio" name="cooperacion4" value="1"></td></tr>
+      <tr><td class="afirmacion">Aceptan las decisiones que toma la mayoría en el equipo.</td><td class="radio-cell"><input type="radio" name="cooperacion5" value="4"></td><td class="radio-cell"><input type="radio" name="cooperacion5" value="3"></td><td class="radio-cell"><input type="radio" name="cooperacion5" value="2"></td><td class="radio-cell"><input type="radio" name="cooperacion5" value="1"></td></tr>
+
+      <!-- Negociación -->
+      <tr>
+        <td rowspan="5" class="skill">Negociación</td>
+        <td class="afirmacion">Buscan soluciones en las que todas las personas ganen.</td>
+        <td class="radio-cell"><input type="radio" name="negociacion1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="negociacion1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="negociacion1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="negociacion1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+      <tr><td class="afirmacion">Escuchan lo que la otra persona necesita antes de responder para llegar a un acuerdo.</td><td class="radio-cell"><input type="radio" name="negociacion2" value="4"></td><td class="radio-cell"><input type="radio" name="negociacion2" value="3"></td><td class="radio-cell"><input type="radio" name="negociacion2" value="2"></td><td class="radio-cell"><input type="radio" name="negociacion2" value="1"></td></tr>
+      <tr><td class="afirmacion">Proponen opciones cuando hay un desacuerdo.</td><td class="radio-cell"><input type="radio" name="negociacion3" value="4"></td><td class="radio-cell"><input type="radio" name="negociacion3" value="3"></td><td class="radio-cell"><input type="radio" name="negociacion3" value="2"></td><td class="radio-cell"><input type="radio" name="negociacion3" value="1"></td></tr>
+      <tr><td class="afirmacion">Pueden cambiar de opinión si escuchan buenos argumentos.</td><td class="radio-cell"><input type="radio" name="negociacion4" value="4"></td><td class="radio-cell"><input type="radio" name="negociacion4" value="3"></td><td class="radio-cell"><input type="radio" name="negociacion4" value="2"></td><td class="radio-cell"><input type="radio" name="negociacion4" value="1"></td></tr>
+      <tr><td class="afirmacion">Cuando hay un desacuerdo, se esfuerzan por mantener una conversación sin discutir.</td><td class="radio-cell"><input type="radio" name="negociacion5" value="4"></td><td class="radio-cell"><input type="radio" name="negociacion5" value="3"></td><td class="radio-cell"><input type="radio" name="negociacion5" value="2"></td><td class="radio-cell"><input type="radio" name="negociacion5" value="1"></td></tr>
+
+      <!-- Toma de decisiones -->
+      <tr>
+        <td rowspan="5" class="skill">Toma de decisiones</td>
+        <td class="afirmacion">Piensan en las consecuencias antes de tomar una decisión.</td>
+        <td class="radio-cell"><input type="radio" name="decisiones1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="decisiones1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="decisiones1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="decisiones1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+      <tr><td class="afirmacion">Frente a una situación personal, eligen lo que es mejor para ellos, aunque no todos estén de acuerdo.</td><td class="radio-cell"><input type="radio" name="decisiones2" value="4"></td><td class="radio-cell"><input type="radio" name="decisiones2" value="3"></td><td class="radio-cell"><input type="radio" name="decisiones2" value="2"></td><td class="radio-cell"><input type="radio" name="decisiones2" value="1"></td></tr>
+      <tr><td class="afirmacion">Buscan información antes de decidir algo importante.</td><td class="radio-cell"><input type="radio" name="decisiones3" value="4"></td><td class="radio-cell"><input type="radio" name="decisiones3" value="3"></td><td class="radio-cell"><input type="radio" name="decisiones3" value="2"></td><td class="radio-cell"><input type="radio" name="decisiones3" value="1"></td></tr>
+      <tr><td class="afirmacion">Piden consejo cuando no están seguros o seguros de qué hacer.</td><td class="radio-cell"><input type="radio" name="decisiones4" value="4"></td><td class="radio-cell"><input type="radio" name="decisiones4" value="3"></td><td class="radio-cell"><input type="radio" name="decisiones4" value="2"></td><td class="radio-cell"><input type="radio" name="decisiones4" value="1"></td></tr>
+      <tr><td class="afirmacion">Aprenden de decisiones pasadas para mejorar las futuras.</td><td class="radio-cell"><input type="radio" name="decisiones5" value="4"></td><td class="radio-cell"><input type="radio" name="decisiones5" value="3"></td><td class="radio-cell"><input type="radio" name="decisiones5" value="2"></td><td class="radio-cell"><input type="radio" name="decisiones5" value="1"></td></tr>
+    </table>
+
+    <!-- DIMENSIÓN INDIVIDUAL -->
+    <table>
+      <tr class="dimension"><th colspan="7">Dimensión Individual</th></tr>
+      <tr>
+        <th>Habilidad</th>
+        <th>Afirmaciones</th>
+        <th>Casi siempre</th>
+        <th>Muchas veces</th>
+        <th>Pocas veces</th>
+        <th>Casi nunca</th>
+        <th>Puntaje (calcular al final)</th>
+      </tr>
+
+      <!-- Manejo de emociones -->
+      <tr>
+        <td rowspan="5" class="skill">Manejo de emociones</td>
+        <td class="afirmacion">Reconocen cuando se sienten tristes, enojados(as) o felices.</td>
+        <td class="radio-cell"><input type="radio" name="emociones1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="emociones1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="emociones1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="emociones1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+      <tr><td class="afirmacion">Buscan formas saludables de expresar sus emociones.</td><td class="radio-cell"><input type="radio" name="emociones2" value="4"></td><td class="radio-cell"><input type="radio" name="emociones2" value="3"></td><td class="radio-cell"><input type="radio" name="emociones2" value="2"></td><td class="radio-cell"><input type="radio" name="emociones2" value="1"></td></tr>
+      <tr><td class="afirmacion">Respetan los sentimientos de otras personas.</td><td class="radio-cell"><input type="radio" name="emociones3" value="4"></td><td class="radio-cell"><input type="radio" name="emociones3" value="3"></td><td class="radio-cell"><input type="radio" name="emociones3" value="2"></td><td class="radio-cell"><input type="radio" name="emociones3" value="1"></td></tr>
+      <tr><td class="afirmacion">Saben qué hacer cuando una emoción los desborda.</td><td class="radio-cell"><input type="radio" name="emociones4" value="4"></td><td class="radio-cell"><input type="radio" name="emociones4" value="3"></td><td class="radio-cell"><input type="radio" name="emociones4" value="2"></td><td class="radio-cell"><input type="radio" name="emociones4" value="1"></td></tr>
+      <tr><td class="afirmacion">Hablan con alguien de confianza sobre lo que sienten.</td><td class="radio-cell"><input type="radio" name="emociones5" value="4"></td><td class="radio-cell"><input type="radio" name="emociones5" value="3"></td><td class="radio-cell"><input type="radio" name="emociones5" value="2"></td><td class="radio-cell"><input type="radio" name="emociones5" value="1"></td></tr>
+
+      <!-- Resiliencia -->
+      <tr>
+        <td rowspan="5" class="skill">Resiliencia</td>
+        <td class="afirmacion">Hablan con alguien de confianza sobre lo que sienten.</td>
+        <td class="radio-cell"><input type="radio" name="resiliencia1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="resiliencia1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="resiliencia1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="resiliencia1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+      <tr><td class="afirmacion">Buscan soluciones o alternativas cuando las cosas no salen como esperan.</td><td class="radio-cell"><input type="radio" name="resiliencia2" value="4"></td><td class="radio-cell"><input type="radio" name="resiliencia2" value="3"></td><td class="radio-cell"><input type="radio" name="resiliencia2" value="2"></td><td class="radio-cell"><input type="radio" name="resiliencia2" value="1"></td></tr>
+      <tr><td class="afirmacion">Cuando tienen un problema, tratan de mantener la calma.</td><td class="radio-cell"><input type="radio" name="resiliencia3" value="4"></td><td class="radio-cell"><input type="radio" name="resiliencia3" value="3"></td><td class="radio-cell"><input type="radio" name="resiliencia3" value="2"></td><td class="radio-cell"><input type="radio" name="resiliencia3" value="1"></td></tr>
+      <tr><td class="afirmacion">Después de reprobar un examen, buscan nuevas estrategias de estudio para mejorar la próxima vez.</td><td class="radio-cell"><input type="radio" name="resiliencia4" value="4"></td><td class="radio-cell"><input type="radio" name="resiliencia4" value="3"></td><td class="radio-cell"><input type="radio" name="resiliencia4" value="2"></td><td class="radio-cell"><input type="radio" name="resiliencia4" value="1"></td></tr>
+      <tr><td class="afirmacion">Buscan aprender algo positivo incluso en situaciones difíciles.</td><td class="radio-cell"><input type="radio" name="resiliencia5" value="4"></td><td class="radio-cell"><input type="radio" name="resiliencia5" value="3"></td><td class="radio-cell"><input type="radio" name="resiliencia5" value="2"></td><td class="radio-cell"><input type="radio" name="resiliencia5" value="1"></td></tr>
+
+      <!-- Comunicación -->
+      <tr>
+        <td rowspan="5" class="skill">Comunicación</td>
+        <td class="afirmacion">Se esfuerzan por seguir adelante aunque tengan obstáculos.</td>
+        <td class="radio-cell"><input type="radio" name="comunicacion1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="comunicacion1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="comunicacion1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="comunicacion1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+      <tr><td class="afirmacion">Expresan sus ideas de forma clara y respetuosa.</td><td class="radio-cell"><input type="radio" name="comunicacion2" value="4"></td><td class="radio-cell"><input type="radio" name="comunicacion2" value="3"></td><td class="radio-cell"><input type="radio" name="comunicacion2" value="2"></td><td class="radio-cell"><input type="radio" name="comunicacion2" value="1"></td></tr>
+      <tr><td class="afirmacion">Escuchan con atención cuando alguien les habla.</td><td class="radio-cell"><input type="radio" name="comunicacion3" value="4"></td><td class="radio-cell"><input type="radio" name="comunicacion3" value="3"></td><td class="radio-cell"><input type="radio" name="comunicacion3" value="2"></td><td class="radio-cell"><input type="radio" name="comunicacion3" value="1"></td></tr>
+      <tr><td class="afirmacion">Se aseguran de que las personas entiendan lo que quieren decir.</td><td class="radio-cell"><input type="radio" name="comunicacion4" value="4"></td><td class="radio-cell"><input type="radio" name="comunicacion4" value="3"></td><td class="radio-cell"><input type="radio" name="comunicacion4" value="2"></td><td class="radio-cell"><input type="radio" name="comunicacion4" value="1"></td></tr>
+      <tr><td class="afirmacion">Pueden comunicar sus emociones sin herir a otros.</td><td class="radio-cell"><input type="radio" name="comunicacion5" value="4"></td><td class="radio-cell"><input type="radio" name="comunicacion5" value="3"></td><td class="radio-cell"><input type="radio" name="comunicacion5" value="2"></td><td class="radio-cell"><input type="radio" name="comunicacion5" value="1"></td></tr>
+    </table>
+
+    <!-- DIMENSIÓN SOCIAL -->
+    <table>
+      <tr class="dimension"><th colspan="7">Dimensión Social</th></tr>
+      <tr>
+        <th>Habilidad</th>
+        <th>Afirmaciones</th>
+        <th>Casi siempre</th>
+        <th>Muchas veces</th>
+        <th>Pocas veces</th>
+        <th>Casi nunca</th>
+        <th>Puntaje (calcular al final)</th>
+      </tr>
+
+      <!-- Respeto a la diversidad -->
+      <tr>
+        <td rowspan="5" class="skill">Respeto a la diversidad</td>
+        <td class="afirmacion">Tratan con respeto a personas que son diferentes a ellos.</td>
+        <td class="radio-cell"><input type="radio" name="diversidad1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="diversidad1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="diversidad1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="diversidad1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+      <tr><td class="afirmacion">Evitan hacer comentarios ofensivos sobre otras personas.</td><td class="radio-cell"><input type="radio" name="diversidad2" value="4"></td><td class="radio-cell"><input type="radio" name="diversidad2" value="3"></td><td class="radio-cell"><input type="radio" name="diversidad2" value="2"></td><td class="radio-cell"><input type="radio" name="diversidad2" value="1"></td></tr>
+      <tr><td class="afirmacion">Aprenden de personas que tienen ideas diferentes a las suyas.</td><td class="radio-cell"><input type="radio" name="diversidad3" value="4"></td><td class="radio-cell"><input type="radio" name="diversidad3" value="3"></td><td class="radio-cell"><input type="radio" name="diversidad3" value="2"></td><td class="radio-cell"><input type="radio" name="diversidad3" value="1"></td></tr>
+      <tr><td class="afirmacion">Buscan incluir a todas y todos en actividades grupales.</td><td class="radio-cell"><input type="radio" name="diversidad4" value="4"></td><td class="radio-cell"><input type="radio" name="diversidad4" value="3"></td><td class="radio-cell"><input type="radio" name="diversidad4" value="2"></td><td class="radio-cell"><input type="radio" name="diversidad4" value="1"></td></tr>
+      <tr><td class="afirmacion">Reconocen el valor de diferentes culturas, géneros y formas de pensar.</td><td class="radio-cell"><input type="radio" name="diversidad5" value="4"></td><td class="radio-cell"><input type="radio" name="diversidad5" value="3"></td><td class="radio-cell"><input type="radio" name="diversidad5" value="2"></td><td class="radio-cell"><input type="radio" name="diversidad5" value="1"></td></tr>
+
+      <!-- Empatía -->
+      <tr>
+        <td rowspan="5" class="skill">Empatía</td>
+        <td class="afirmacion">Escuchan comprensivamente cuando alguien les cuenta sus problemas.</td>
+        <td class="radio-cell"><input type="radio" name="empatia1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="empatia1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="empatia1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="empatia1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+      <tr><td class="afirmacion">Piden disculpas si notan que alguien se sintió mal por algo que hicieron o dijeron.</td><td class="radio-cell"><input type="radio" name="empatia2" value="4"></td><td class="radio-cell"><input type="radio" name="empatia2" value="3"></td><td class="radio-cell"><input type="radio" name="empatia2" value="2"></td><td class="radio-cell"><input type="radio" name="empatia2" value="1"></td></tr>
+      <tr><td class="afirmacion">Pueden ponerse en el lugar de otras personas aunque sus situaciones sean diferentes.</td><td class="radio-cell"><input type="radio" name="empatia3" value="4"></td><td class="radio-cell"><input type="radio" name="empatia3" value="3"></td><td class="radio-cell"><input type="radio" name="empatia3" value="2"></td><td class="radio-cell"><input type="radio" name="empatia3" value="1"></td></tr>
+      <tr><td class="afirmacion">Se dan cuenta cuando alguien necesita apoyo emocional e intentan ayudarlas.</td><td class="radio-cell"><input type="radio" name="empatia4" value="4"></td><td class="radio-cell"><input type="radio" name="empatia4" value="3"></td><td class="radio-cell"><input type="radio" name="empatia4" value="2"></td><td class="radio-cell"><input type="radio" name="empatia4" value="1"></td></tr>
+      <tr><td class="afirmacion">Si alguien está recibiendo burlas, intentan defender a esa persona.</td><td class="radio-cell"><input type="radio" name="empatia5" value="4"></td><td class="radio-cell"><input type="radio" name="empatia5" value="3"></td><td class="radio-cell"><input type="radio" name="empatia5" value="2"></td><td class="radio-cell"><input type="radio" name="empatia5" value="1"></td></tr>
+
+      <!-- Participación -->
+      <tr>
+        <td rowspan="5" class="skill">Participación</td>
+        <td class="afirmacion">Participan en actividades escolares o comunitarias para mejorar su entorno o ayudar a otras personas.</td>
+        <td class="radio-cell"><input type="radio" name="participacion1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="participacion1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="participacion1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="participacion1" value="1"></td>
+        <td rowspan="5" class="puntaje-cell"></td>
+      </tr>
+<tr><td class="afirmacion">Intervienen en los debates respetando turnos de palabra y ofreciendo argumentos.</td><td class="radio-cell"><input type="radio" name="participacion2" value="4"></td><td class="radio-cell"><input type="radio" name="participacion2" value="3"></td><td class="radio-cell"><input type="radio" name="participacion2" value="2"></td><td class="radio-cell"><input type="radio" name="participacion2" value="1"></td></tr>
+      <tr><td class="afirmacion">Se interesan en temas políticos y sociales de su entorno.</td><td class="radio-cell"><input type="radio" name="participacion3" value="4"></td><td class="radio-cell"><input type="radio" name="participacion3" value="3"></td><td class="radio-cell"><input type="radio" name="participacion3" value="2"></td><td class="radio-cell"><input type="radio" name="participacion3" value="1"></td></tr>
+      <tr><td class="afirmacion">Defienden las causas en las que creen.</td><td class="radio-cell"><input type="radio" name="participacion4" value="4"></td><td class="radio-cell"><input type="radio" name="participacion4" value="3"></td><td class="radio-cell"><input type="radio" name="participacion4" value="2"></td><td class="radio-cell"><input type="radio" name="participacion4" value="1"></td></tr>
+      <tr><td class="afirmacion">Proponen ideas para mejorar la convivencia en su grupo o comunidad.</td><td class="radio-cell"><input type="radio" name="participacion5" value="4"></td><td class="radio-cell"><input type="radio" name="participacion5" value="3"></td><td class="radio-cell"><input type="radio" name="participacion5" value="2"></td><td class="radio-cell"><input type="radio" name="participacion5" value="1"></td></tr>
+    </table>
+
+    <button type="button" class="btn-calcular" onclick="calcularResultados()">Calcular Resultados</button>
+  </form>
+<div id="resultados" class="resultados">
+    <h3 style="text-align:center; font-weight:bold;">—Fin del diagnóstico—</h3>
+    <p><strong>Profesor/a:</strong> <span id="outputProfesor"></span> | <strong>Disciplina:</strong> <span id="outputDisciplina"></span></p>
+
+    <h4>Cálculo del puntaje</h4>
+    <p>1) En primer lugar, asigne un valor numérico a cada una de sus respuestas, según las siguientes equivalencias:</p>
+    <table style="margin: auto; width: 300px;">
+      <tr><th>Respuesta</th><th>Valor</th></tr>
+      <tr><td>Casi siempre</td><td>4</td></tr>
+      <tr><td>Muchas veces</td><td>3</td></tr>
+      <tr><td>Pocas veces</td><td>2</td></tr>
+      <tr><td>Casi nunca</td><td>1</td></tr>
+    </table>
+    <p>2) A continuación, sume las cinco respuestas de cada habilidad para obtener un puntaje por habilidad.</p>
+    <p>3) Ahora ordene las habilidades de menor a mayor según el puntaje obtenido, e interprete los resultados según la siguiente escala:</p>
+    <table style="margin: auto; width: 300px;">
+      <tr><th>Nivel</th><th>Puntaje</th></tr>
+      <tr><td>Alto</td><td>18-20</td></tr>
+      <tr><td>Medio alto</td><td>13-17</td></tr>
+      <tr><td>Medio bajo</td><td>8-12</td></tr>
+      <tr><td>Bajo</td><td>5-7</td></tr>
+    </table>
+<p>4) Por último, para realizar una apreciación general, sume los puntajes de todas las habilidades y compare su resultado con la siguiente escala:</p>
+    <table style="margin: auto; width: 300px;">
+      <tr><th>Nivel</th><th>Puntaje</th></tr>
+      <tr><td>Alto</td><td>216-240</td></tr>
+      <tr><td>Medio alto</td><td>156-215</td></tr>
+      <tr><td>Medio bajo</td><td>96-155</td></tr>
+      <tr><td>Bajo</td><td>60-95</td></tr>
+    </table>
+
+    <h4>Puntajes por Habilidad</h4>
+    <table id="tablaResultados" style="width:100%;">
+      <thead><tr><th>Habilidad</th><th>Puntaje</th><th>Nivel</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h4>Resultado General</h4>
+    <p id="resultadoGeneral"></p>
+
+    <div class="prioridad" id="recomendacion">
+      Se recomienda priorizar el desarrollo de aquellas habilidades en las que su grupo o escuela haya obtenido un puntaje bajo o medio bajo.
+    </div>
+  </div>
+<div class="footer">
+    <p>Se recomienda priorizar el desarrollo de aquellas habilidades en las que su grupo o escuela haya obtenido un puntaje bajo o medio bajo.</p>
+  </div>
+</div>
+
+<script>
+  function calcularResultados() {
+    const habilidades = {
+      "Creatividad": ["creatividad1", "creatividad2", "creatividad3", "creatividad4", "creatividad5"],
+      "Pensamiento crítico": ["critico1", "critico2", "critico3", "critico4", "critico5"],
+      "Resolución de problemas": ["resolucion1", "resolucion2", "resolucion3", "resolucion4", "resolucion5"],
+      "Cooperación": ["cooperacion1", "cooperacion2", "cooperacion3", "cooperacion4", "cooperacion5"],
+      "Negociación": ["negociacion1", "negociacion2", "negociacion3", "negociacion4", "negociacion5"],
+      "Toma de decisiones": ["decisiones1", "decisiones2", "decisiones3", "decisiones4", "decisiones5"],
+      "Manejo de emociones": ["emociones1", "emociones2", "emociones3", "emociones4", "emociones5"],
+      "Resiliencia": ["resiliencia1", "resiliencia2", "resiliencia3", "resiliencia4", "resiliencia5"],
+      "Comunicación": ["comunicacion1", "comunicacion2", "comunicacion3", "comunicacion4", "comunicacion5"],
+      "Respeto a la diversidad": ["diversidad1", "diversidad2", "diversidad3", "diversidad4", "diversidad5"],
+      "Empatía": ["empatia1", "empatia2", "empatia3", "empatia4", "empatia5"],
+      "Participación": ["participacion1", "participacion2", "participacion3", "participacion4", "participacion5"]
+    };
+
+let totalGeneral = 0;
+    let habilidadesBajas = [];
+    const tabla = document.getElementById('tablaResultados').querySelector('tbody');
+    tabla.innerHTML = '';
+
+    document.getElementById('outputProfesor').textContent = document.getElementById('nombreProfesor').value || 'No especificado';
+    document.getElementById('outputDisciplina').textContent = document.getElementById('disciplina').value || 'No especificado';
+
+    for (const [habilidad, preguntas] of Object.entries(habilidades)) {
+      let puntaje = 0;
+      let respondidas = 0;
+
+      preguntas.forEach(q => {
+        const radios = document.getElementsByName(q);
+        for (let radio of radios) {
+          if (radio.checked) {
+            puntaje += parseInt(radio.value);
+            respondidas++;
+            break;
+          }
+        }
+      });
+
+if (respondidas < 5) {
+        alert(`Faltan respuestas en: ${habilidad}`);
+        return;
+      }
+
+      totalGeneral += puntaje;
+
+      let nivel = '';
+      if (puntaje >= 18) nivel = 'Alto';
+      else if (puntaje >= 13) nivel = 'Medio alto';
+      else if (puntaje >= 8) nivel = 'Medio bajo';
+      else nivel = 'Bajo';
+
+      if (nivel === 'Bajo' || nivel === 'Medio bajo') habilidadesBajas.push(habilidad);
+
+      tabla.innerHTML += `<tr><td>${habilidad}</td><td>${puntaje}</td><td><strong>${nivel}</strong></td></tr>`;
+    }
+
+    let nivelGeneral = '';
+    if (totalGeneral >= 216) nivelGeneral = 'Alto';
+    else if (totalGeneral >= 156) nivelGeneral = 'Medio alto';
+    else if (totalGeneral >= 96) nivelGeneral = 'Medio bajo';
+    else nivelGeneral = 'Bajo';
+
+document.getElementById('resultadoGeneral').innerHTML = `<strong>Puntaje total:</strong> ${totalGeneral} → <strong>Nivel: ${nivelGeneral}</strong>`;
+
+    const rec = document.getElementById('recomendacion');
+    if (habilidadesBajas.length > 0) {
+      rec.innerHTML = `Se recomienda priorizar el desarrollo de: <strong>${habilidadesBajas.join(', ')}</strong>.`;
+    } else {
+      rec.innerHTML = `¡Excelente! Todas las habilidades están en nivel Medio alto o Alto.`;
+    }
+
+    document.getElementById('resultados').style.display = 'block';
+    document.getElementById('resultados').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
